@@ -1,7 +1,7 @@
-import { CatalogStatus, CatalogMessages, CatalogNormalized, UnreachableRemoteError } from './catalog'
+import { CatalogStatus, CatalogMessages, CatalogNormalized, UnreachableRemoteError } from './catalog.js'
 import { JsonLoader } from '@code-202/loader'
 import { makeObservable, action, observable } from 'mobx'
-import { AbstractCatalog } from './abstract-catalog'
+import { AbstractCatalog } from './abstract-catalog.js'
 
 export class RemoteCatalog extends AbstractCatalog {
     public status: CatalogStatus = 'waiting'

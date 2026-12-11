@@ -2,7 +2,7 @@ import * as React from 'react'
 import { observer } from 'mobx-react'
 import { getKernel } from '@code-202/kernel'
 import { Manager } from '@code-202/loader'
-import { LocaleStore } from './locale-store'
+import { LocaleStore } from './locale-store.js'
 
 interface Props extends React.PropsWithChildren {
     domain: string | string[]

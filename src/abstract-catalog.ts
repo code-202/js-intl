@@ -1,4 +1,4 @@
-import { BadDenormalizationError, Catalog, CatalogMessages, CatalogNormalized, CatalogStatus } from './catalog'
+import { BadDenormalizationError, Catalog, CatalogMessages, CatalogNormalized, CatalogStatus } from './catalog.js'
 
 export abstract class AbstractCatalog implements Catalog {
     private _id: string

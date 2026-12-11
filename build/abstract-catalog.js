@@ -1,8 +1,5 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.AbstractCatalog = void 0;
-const catalog_1 = require("./catalog");
-class AbstractCatalog {
+import { BadDenormalizationError } from './catalog.js';
+export class AbstractCatalog {
     constructor(locale, domains = ['default'], id = '') {
         this._id = id || locale + '.' + domains.join('.');
         this._locale = locale;
@@ -27,9 +24,8 @@ class AbstractCatalog {
     }
     denormalize(data) {
         if (data.id != this.id) {
-            throw new catalog_1.BadDenormalizationError('try to denormalize catalog id ' + data.id + ' in catalog ' + this.id);
+            throw new BadDenormalizationError('try to denormalize catalog id ' + data.id + ' in catalog ' + this.id);
         }
     }
 }
-exports.AbstractCatalog = AbstractCatalog;
 //# sourceMappingURL=abstract-catalog.js.map

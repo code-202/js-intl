@@ -1,4 +1,4 @@
-import { Catalog, CatalogMessages, CatalogNormalized, CatalogStatus } from './catalog';
+import { Catalog, CatalogMessages, CatalogNormalized, CatalogStatus } from './catalog.js';
 export declare abstract class AbstractCatalog implements Catalog {
     private _id;
     private _locale;

@@ -1,8 +1,5 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.SimpleCatalog = void 0;
-const abstract_catalog_1 = require("./abstract-catalog");
-class SimpleCatalog extends abstract_catalog_1.AbstractCatalog {
+import { AbstractCatalog } from './abstract-catalog.js';
+export class SimpleCatalog extends AbstractCatalog {
     constructor(locale, messages, domains = ['default'], id = '') {
         super(locale, domains, id);
         this._messages = messages;
@@ -17,5 +14,4 @@ class SimpleCatalog extends abstract_catalog_1.AbstractCatalog {
         return Promise.resolve();
     }
 }
-exports.SimpleCatalog = SimpleCatalog;
 //# sourceMappingURL=simple-catalog.js.map

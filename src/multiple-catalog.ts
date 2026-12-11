@@ -1,7 +1,7 @@
-import { AlreadyUsedCatalogError, BadLocaleCatalogError, Catalog, CatalogMessages, CatalogNormalized, CatalogStatus } from './catalog'
+import { AlreadyUsedCatalogError, BadLocaleCatalogError, Catalog, CatalogMessages, CatalogNormalized, CatalogStatus } from './catalog.js'
 import { makeObservable, observable, computed, action } from 'mobx'
-import { SimpleCatalog } from './simple-catalog'
-import { RemoteCatalogNormalized } from './remote-catalog'
+import { SimpleCatalog } from './simple-catalog.js'
+import { RemoteCatalogNormalized } from './remote-catalog.js'
 
 export class MultipleCatalog implements Catalog {
     public catalogs: Catalog[]

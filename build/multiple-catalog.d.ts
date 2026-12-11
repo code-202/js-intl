@@ -1,4 +1,4 @@
-import { Catalog, CatalogMessages, CatalogNormalized, CatalogStatus } from './catalog';
+import { Catalog, CatalogMessages, CatalogNormalized, CatalogStatus } from './catalog.js';
 export declare class MultipleCatalog implements Catalog {
     catalogs: Catalog[];
     status: CatalogStatus;

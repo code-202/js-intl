@@ -3,7 +3,7 @@ import { MessageDescriptor } from '@formatjs/intl'
 import { FormatXMLElementFn, PrimitiveType } from 'intl-messageformat'
 import { getKernel } from "@code-202/kernel"
 import { observer } from "mobx-react"
-import { LocaleStore } from "./locale-store"
+import { LocaleStore } from "./locale-store.js"
 
 export interface Props extends MessageDescriptor {
     values?: Record<string, PrimitiveType | FormatXMLElementFn<React.ReactNode> | React.ReactNode>

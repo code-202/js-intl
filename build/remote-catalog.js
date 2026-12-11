@@ -1,18 +1,15 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.RemoteCatalog = void 0;
-const catalog_1 = require("./catalog");
-const loader_1 = require("@code-202/loader");
-const mobx_1 = require("mobx");
-const abstract_catalog_1 = require("./abstract-catalog");
-class RemoteCatalog extends abstract_catalog_1.AbstractCatalog {
+import { UnreachableRemoteError } from './catalog.js';
+import { JsonLoader } from '@code-202/loader';
+import { makeObservable, action, observable } from 'mobx';
+import { AbstractCatalog } from './abstract-catalog.js';
+export class RemoteCatalog extends AbstractCatalog {
     constructor(locale, url, domains = ['default'], id = '') {
         super(locale, domains, id);
         this.status = 'waiting';
         this.messages = {};
-        (0, mobx_1.makeObservable)(this, {
-            status: mobx_1.observable,
-            messages: mobx_1.observable,
+        makeObservable(this, {
+            status: observable,
+            messages: observable,
         });
         this._url = url;
     }
@@ -20,21 +17,21 @@ class RemoteCatalog extends abstract_catalog_1.AbstractCatalog {
         return new Promise((resolve, reject) => {
             if (this.status === 'waiting') {
                 const url = typeof this._url === 'function' ? this._url() : this._url;
-                const loader = new loader_1.JsonLoader(url, false);
+                const loader = new JsonLoader(url, false);
                 loader.load().then(() => {
-                    (0, mobx_1.action)(() => {
+                    action(() => {
                         this.messages = loader.responseData;
                         this.status = 'ready';
                     })();
                     resolve();
                 }).catch((err) => {
-                    (0, mobx_1.action)(() => {
+                    action(() => {
                         this.status = 'error';
                     })();
                     console.error(`${url} is unreachable`);
-                    reject(new catalog_1.UnreachableRemoteError(`${url} is unreachable`));
+                    reject(new UnreachableRemoteError(`${url} is unreachable`));
                 });
-                (0, mobx_1.action)(() => {
+                action(() => {
                     this.status = 'updating';
                 })();
             }
@@ -56,7 +53,7 @@ class RemoteCatalog extends abstract_catalog_1.AbstractCatalog {
         };
     }
     denormalize(data) {
-        (0, mobx_1.action)(() => {
+        action(() => {
             if (data.messages) {
                 this.messages = data.messages;
                 this.status = 'ready';
@@ -64,5 +61,4 @@ class RemoteCatalog extends abstract_catalog_1.AbstractCatalog {
         })();
     }
 }
-exports.RemoteCatalog = RemoteCatalog;
 //# sourceMappingURL=remote-catalog.js.map

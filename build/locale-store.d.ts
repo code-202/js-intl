@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { Denormalizable, Normalizable } from '@code-202/serializer';
-import { Catalog, CatalogMessages, CatalogStatus } from './catalog';
-import { MultipleCatalog, MultipleCatalogNormalized } from './multiple-catalog';
+import { Catalog, CatalogMessages, CatalogStatus } from './catalog.js';
+import { MultipleCatalog, MultipleCatalogNormalized } from './multiple-catalog.js';
 import { IntlShape } from '@formatjs/intl';
 export declare class LocaleStore implements Normalizable<LocaleStoreNormalized>, Denormalizable<LocaleStoreNormalized> {
     private _status;

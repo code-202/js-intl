@@ -1,10 +1,7 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.MultipleCatalog = void 0;
-const catalog_1 = require("./catalog");
-const mobx_1 = require("mobx");
-const simple_catalog_1 = require("./simple-catalog");
-class MultipleCatalog {
+import { AlreadyUsedCatalogError, BadLocaleCatalogError } from './catalog.js';
+import { makeObservable, observable, computed, action } from 'mobx';
+import { SimpleCatalog } from './simple-catalog.js';
+export class MultipleCatalog {
     constructor(locale, id = '') {
         this._prepared = false;
         this._normalizedRemaining = [];
@@ -12,13 +9,13 @@ class MultipleCatalog {
         this._id = id || 'multi.' + locale;
         this.status = 'waiting';
         this._locale = locale;
-        (0, mobx_1.makeObservable)(this, {
-            catalogs: mobx_1.observable,
-            status: mobx_1.observable,
-            messages: mobx_1.computed,
-            domains: mobx_1.computed,
-            add: mobx_1.action,
-            refreshStatus: mobx_1.action,
+        makeObservable(this, {
+            catalogs: observable,
+            status: observable,
+            messages: computed,
+            domains: computed,
+            add: action,
+            refreshStatus: action,
         });
     }
     get id() {
@@ -27,14 +24,14 @@ class MultipleCatalog {
     add(catalog, soft = false) {
         return new Promise((resolve, reject) => {
             if (catalog.locale != this._locale) {
-                throw new catalog_1.BadLocaleCatalogError('bad locale, ' + this._locale + ' expected and ' + catalog.locale + ' received');
+                throw new BadLocaleCatalogError('bad locale, ' + this._locale + ' expected and ' + catalog.locale + ' received');
             }
             if (this.hasCatalog(catalog.id)) {
                 if (soft) {
                     resolve();
                     return;
                 }
-                throw new catalog_1.AlreadyUsedCatalogError('catalog is already used : ' + catalog.id);
+                throw new AlreadyUsedCatalogError('catalog is already used : ' + catalog.id);
             }
             this.catalogs.push(catalog);
             for (const i in this._normalizedRemaining) {
@@ -104,7 +101,7 @@ class MultipleCatalog {
             this._prepared = true;
             if (this.catalogs.length) {
                 const promises = [];
-                (0, mobx_1.action)(() => {
+                action(() => {
                     this.status = 'updating';
                 })();
                 for (const catalog of this.catalogs) {
@@ -121,7 +118,7 @@ class MultipleCatalog {
                 });
             }
             else {
-                (0, mobx_1.action)(() => {
+                action(() => {
                     this.status = 'ready';
                 })();
                 resolve();
@@ -152,7 +149,7 @@ class MultipleCatalog {
         return data;
     }
     denormalize(data) {
-        (0, mobx_1.action)(() => {
+        action(() => {
             this.status = data.status;
         })();
         const normalizedCatalogs = data.catalogs.slice(0);
@@ -168,7 +165,7 @@ class MultipleCatalog {
         for (const i in normalizedCatalogs) {
             const rcData = normalizedCatalogs[i];
             if (rcData.messages != undefined && rcData.domains != undefined) {
-                const c = new simple_catalog_1.SimpleCatalog(this.locale, rcData.messages, rcData.domains, rcData.id);
+                const c = new SimpleCatalog(this.locale, rcData.messages, rcData.domains, rcData.id);
                 c.denormalize(rcData);
                 this.add(c);
                 normalizedCatalogs.splice(parseInt(i), 1);
@@ -179,5 +176,4 @@ class MultipleCatalog {
         this.refreshStatus();
     }
 }
-exports.MultipleCatalog = MultipleCatalog;
 //# sourceMappingURL=multiple-catalog.js.map

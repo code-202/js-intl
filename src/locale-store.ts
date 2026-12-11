@@ -1,8 +1,8 @@
 import * as React from 'react'
 import { Denormalizable, Normalizable } from '@code-202/serializer'
 import { makeObservable, observable, action, computed, reaction, IReactionDisposer, autorun } from 'mobx'
-import { BadLocaleCatalogError, Catalog, CatalogMessages, CatalogStatus, UnknownLocaleError } from './catalog'
-import { MultipleCatalog, MultipleCatalogNormalized } from './multiple-catalog'
+import { BadLocaleCatalogError, Catalog, CatalogMessages, CatalogStatus, UnknownLocaleError } from './catalog.js'
+import { MultipleCatalog, MultipleCatalogNormalized } from './multiple-catalog.js'
 import { createIntl, createIntlCache, IntlShape, IntlCache } from '@formatjs/intl'
 
 export class LocaleStore implements Normalizable<LocaleStoreNormalized>, Denormalizable<LocaleStoreNormalized> {

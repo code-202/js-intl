@@ -1,5 +1,5 @@
-import { CatalogStatus, CatalogMessages, CatalogNormalized } from './catalog';
-import { AbstractCatalog } from './abstract-catalog';
+import { CatalogStatus, CatalogMessages, CatalogNormalized } from './catalog.js';
+import { AbstractCatalog } from './abstract-catalog.js';
 export declare class RemoteCatalog extends AbstractCatalog {
     status: CatalogStatus;
     messages: CatalogMessages;

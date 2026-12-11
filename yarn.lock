@@ -304,19 +304,14 @@
     "@code-202/serializer" "^1.0.0"
     lodash.has "^4.5.2"
 
-"@code-202/loader@^3.0.0":
-  version "3.0.0"
-  resolved "https://registry.npmjs.org/@code-202/loader/-/loader-3.0.0.tgz#f590d32600e379ae102c2a4734d79345e29452b4"
-  integrity sha512-AA2afw/W+rS3YXJu7RUR2to/Og12hPrULwJ8fAaM/atMx60OJIv3E3Fzq4GT7S2l0XoaUKKI6obp4o0iJM6rsg==
+"@code-202/loader@^4.0.1":
+  version "4.0.1"
+  resolved "https://registry.npmjs.org/@code-202/loader/-/loader-4.0.1.tgz#503b86527d7cac84838b4d58a615101bd762f972"
+  integrity sha512-gSjjFHOUCimHqDdVBbelHai9G0XeLdYRkI5fnHinFhi1nbEgY8mkMDRDVJ74yJ/H5uf4b8btLCwfVIYvkUa7xw==
   dependencies:
     "@code-202/agent" "^4.5.0"
     "@code-202/serializer" "^1.1.0"
-    "@mdi/js" "^7.4.47"
-    "@mdi/react" "^1.6.1"
     classnames "^2.5.1"
-    mobx "^7.0.4"
-    mobx-react "^10.0.2"
-    react "^19.3.0"
 
 "@code-202/serializer@^1.0.0", "@code-202/serializer@^1.1.0":
   version "1.1.0"
@@ -774,18 +769,6 @@
   version "1.1.1"
   resolved "https://registry.npmjs.org/@keyv/serialize/-/serialize-1.1.1.tgz#0c01dd3a3483882af7cf3878d4e71d505c81fc4a"
   integrity sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==
-
-"@mdi/js@^7.4.47":
-  version "7.4.47"
-  resolved "https://registry.npmjs.org/@mdi/js/-/js-7.4.47.tgz#7d8a4edc9631bffeed80d1ec784f9beae559a76a"
-  integrity sha512-KPnNOtm5i2pMabqZxpUz7iQf+mfrYZyKCZ8QNz85czgEt7cuHcGorWfdzUMWYA0SD+a6Hn4FmJ+YhzzzjkTZrQ==
-
-"@mdi/react@^1.6.1":
-  version "1.6.1"
-  resolved "https://registry.npmjs.org/@mdi/react/-/react-1.6.1.tgz#624313593ae8065d2a09878ca81beb3e4b676b03"
-  integrity sha512-4qZeDcluDFGFTWkHs86VOlHkm6gnKaMql13/gpIcUQ8kzxHgpj31NuCkD8abECVfbULJ3shc7Yt4HJ6Wu6SN4w==
-  dependencies:
-    prop-types "^15.7.2"
 
 "@napi-rs/wasm-runtime@^1.1.4":
   version "1.2.4"
@@ -4077,7 +4060,7 @@ pretty-format@30.5.1:
     "@jest/schemas" "30.5.0"
     ansi-styles "^5.2.0"
 
-prop-types@^15.7.2, prop-types@^15.8.1:
+prop-types@^15.8.1:
   version "15.8.1"
   resolved "https://registry.npmjs.org/prop-types/-/prop-types-15.8.1.tgz#67d87bf1a694f48435cf332c24af10214a3140b5"
   integrity sha512-oj87CgZICdulUohogVAR7AjlC0327U4el4L6eAvOqCeudMDVU0NThNaV+b9Df4dXgSP1gXMTnPdhfe/2qDH5cg==

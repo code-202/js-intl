@@ -20,6 +20,10 @@ export default defineConfig({
         '**/test/**/*.test.ts'
     ],
     preset: 'ts-jest/presets/default-esm',
-    extensionsToTreatAsEsm: ['.ts'],
+    extensionsToTreatAsEsm: ['.ts', '.tsx'],
+    moduleNameMapper: {
+        // Les imports relatifs de src/ utilisent l'extension .js (NodeNext) ; Jest doit résoudre vers le .ts
+        '^(\\.{1,2}/.*)\\.js$': '$1',
+    },
     testEnvironment: 'node',
 });

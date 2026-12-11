@@ -1,5 +1,5 @@
-import { Catalog, CatalogMessages, CatalogStatus } from './catalog'
-import { AbstractCatalog } from './abstract-catalog'
+import { Catalog, CatalogMessages, CatalogStatus } from './catalog.js'
+import { AbstractCatalog } from './abstract-catalog.js'
 
 export class SimpleCatalog extends AbstractCatalog {
     private _messages: CatalogMessages
