@@ -1,6 +1,6 @@
 {
     "name": "@code-202/intl",
-    "version": "5.0.1",
+    "version": "5.0.2",
     "type": "module",
     "main": "build/index.js",
     "module": "build/index.js",
@@ -14,6 +14,7 @@
     },
     "files": [
         "build",
+        "src",
         "README.md",
         "CHANGELOG.md",
         "LICENSE"

@@ -7,6 +7,7 @@
         "moduleResolution": "NodeNext",
         "types": [],
         "sourceMap": true,
+        "inlineSources": true,
         "declaration": true,
         "declarationMap": true,
         "noUncheckedIndexedAccess": true,

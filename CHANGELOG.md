@@ -1,5 +1,14 @@
 # Changelog
 
+## 5.0.2
+
+### Fixed
+
+- Le dossier `src/` est désormais publié dans le paquet (ajouté à `files`). Les source maps de `build/` référencent `../src/*` : sans ces fichiers, les outils de débogage et les bundlers (webpack `source-map-loader`) affichaient `Failed to parse source map`.
+- Les source maps JavaScript (`build/*.js.map`) embarquent leur contenu (`sourcesContent`) grâce à `inlineSources: true` dans `tsconfig.json`. Le débogage fonctionne sans les sources sur disque.
+
+Aucun changement d'API.
+
 ## 5.0.0
 
 ### Changed (breaking)
